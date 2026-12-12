@@ -754,7 +754,7 @@ def render(p):
                 {"@type": "Place", "name": "Hushe Valley", "sameAs": "https://en.wikipedia.org/wiki/Hushe_Valley"}],
             "containsPlace": [{"@id": SITE + "/khanqah-e-mualla/#khanqah"}, {"@id": SITE + "/visit/#machulo-la"}],
             "touristType": ["Trekkers", "Heritage travellers"],
-            "sameAs": ["https://machlovi.com/#machulu"],
+            "sameAs": ["https://www.wikidata.org/wiki/Q142536760", "https://www.geonames.org/1169988/", "https://www.openstreetmap.org/node/13300730356", "https://machlovi.com/#machulu"],
             "image": SITE + "/photos/village-among-poplars.jpg"})
     else:
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
