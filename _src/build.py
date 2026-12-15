@@ -776,7 +776,9 @@ def render(p):
   <link rel="canonical" href="{url}" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#f4f1ea" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta property="og:type" content="{"article" if p["kind"] == "Article" else "website"}" />
   <meta property="og:site_name" content="machulu.com" />
