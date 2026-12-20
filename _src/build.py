@@ -7,7 +7,7 @@ import html, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://machulu.com"
-UPDATED = "2026-12-10"
+UPDATED = "2026-12-20"
 
 # ---------------------------------------------------------------- sources
 S = {
@@ -118,12 +118,17 @@ S = {
  "sagaster": ("Ulrike Sagaster, Die Baltis (1989) (in German; seen as a search snippet)", "https://archive.org/details/diebaltiseinberg0000saga"),
  "spectrum": ("Spectrum Guide to Pakistan (1989) (seen as a search snippet)", "https://archive.org/details/spectrumguidetop0000unse"),
  "osm_places": ("OpenStreetMap: positions of Skardu, Khaplu, Saling, Hushe, Masherbrum and K2", "https://www.openstreetmap.org/"),
+ "wikiloc": ("Wikiloc: “Machulo La Trek – K2 View Point”, a user-recorded GPS track (figures seen as search snippets)", "https://www.wikiloc.com/hiking-trails/machulo-la-trek-k2-view-point-75998816"),
+ "indy": ("Indy Guide: Machulo La Trek – K2 View Point, a 10-day tour listed by a local host (tour marketplace)", "https://indyguide.com/tours/k2-view-point-machulo-la-easiest-way-to-see-k2"),
+ "machulo_autumn": ("Machulo Treks & Tours: Autumn tour of north Pakistan (local operator)", "https://machulo.com.pk/tour/autumn-tour/"),
+ "skardupk": ("Skardu.pk: Best holiday destinations to see colourful autumn (travel site, unverified)", "https://skardu.pk/best-holiday-destinations-in-october-see-colorful-autumn/"),
+ "cdc_altitude": ("US Centers for Disease Control and Prevention, Yellow Book: High-altitude travel and altitude illness", "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html"),
  "gbglance": ("Gilgit-Baltistan Planning & Development Department, GB at a Glance 2025", "https://www.pnd.gog.pk/storage/downloads/AiRIlDEcscWPC1s58oXIgpjlVAS7jd-metaR0IgQVQgR2xhbmNlIDIwMjUuMS5wZGY=-.pdf"),
 }
 
 # ---------------------------------------------------------------- pages
 NAV = [("/history/", "History"), ("/khanqah-e-mualla/", "Khanqah"), ("/mountaineering/", "Climbers"),
-       ("/today/", "Today"), ("/visit/", "Visit"), ("/photos/", "Photos")]
+       ("/today/", "Today"), ("/visit/", "Visit"), ("/machulo-la-trek/", "K2 trek"), ("/photos/", "Photos")]
 FOOTNAV = [("/faq/", "Questions"), ("/sources/", "Sources"), ("/about/", "About this site")]
 
 # ---- locator map (schematic; positions from OpenStreetMap)
@@ -173,10 +178,10 @@ def page(path, title, desc, h1, lede, body, hero=None, schema=None, og=None, kin
     PAGES.append(dict(path=path, title=title, desc=desc, h1=h1, lede=lede, body=body, hero=hero, schema=schema or [], og=og, kind=kind))
 
 # ---- home
-page("/", "Machulu, Ghanche: a village in Gilgit-Baltistan | machulu.com",
- "Machulu (Machulo, Machlu) is a Balti village near Khaplu in Ghanche District, Gilgit-Baltistan, Pakistan. Its history, Khanqah-e-Mualla, climbers, photos and sources, compiled with citations.",
+page("/", "Machulu (Machlu, Machulo): village and valley in Ghanche | machulu.com",
+ "Machulu, also written Machlu or Machulo, is a Balti village and side valley near Khaplu in Ghanche District, Gilgit-Baltistan, Pakistan. Its history, Khanqah-e-Mualla, climbers, the Machulo La K2 trek, photos and sources, compiled with citations.",
  "Machulu",
- "A Balti village of terraced fields and apricot orchards in the lower Hushe valley, Ghanche District, Gilgit-Baltistan, Pakistan. Also written Machulo, Machlu and مچلو, and in colonial records Machilu.",
+ "Machulu, also written Machlu or Machulo (<span lang=\"ur\" dir=\"rtl\">مچلو</span>), is a Balti village and side valley of terraced fields and apricot orchards in the lower Hushe valley, Ghanche District, Gilgit-Baltistan, Pakistan. Colonial records call it Machilu.",
  """
 <dl class="facts">
   <div><dt>Location</dt><dd>Right (west) bank of the lower Hushe, about 15&nbsp;km by road from Khaplu [[gaz1890]] [[swift1990]] [[apricot_day]] [[prince]]</dd></div>
@@ -194,11 +199,11 @@ page("/", "Machulu, Ghanche: a village in Gilgit-Baltistan | machulu.com",
 </section>
 
 <section>
-<h2>The village</h2>
+<h2>Machulu village and the Machlu valley</h2>
 <p>Machulu lies in its own side valley, cut by the Machulo Nallah stream, where it meets the lower Hushe River across the Shyok from Khaplu [[icimod]] [[gaz1890]]. The valley above the village covers about 32.5&nbsp;km² [[lurralde]]. In 1890 the <em>Gazetteer of Kashmir and Ladak</em> described it as “a collection of villages” at the junction of the Saltoro and Hushe streams, with more than two hundred houses together with neighbouring Tallis [[gaz1890]].</p>
 <p>Apricot orchards dominate the fields, and the village is known for dried apricots and apricot-kernel oil [[lurralde]] [[frogs]]. A long irrigation channel feeds the terraces [[visitin]], and local farmers built the first greenhouses in the valley [[ffb2015]]. Portering and expedition work on the Karakoram peaks are a major source of income [[prince]] [[dawn2006]].</p>
 <p>Machulu is the largest of the Hushe valley’s villages by most accounts. Estimates for the whole valley range from 11,146 people in eight villages (2017) to about 15,000 in eleven (2023), and the village’s share is put at 4,000 to 5,000 [[ffb2017]] [[lurralde]] [[schuh]]. Its people are Balti and, like the whole valley, follow the Noorbakhshi tradition of Islam, recorded in Khaplu as early as the 1830s [[ffb2017]] [[vigne]]. Its neighbourhoods (muhallahs) include Bongri, Teshiri, Marin and Mallon [[noorb2018]] [[wiki_ghanche]]. Machulo is also the name of a union council; Hushe is listed in it [[pt_power2]] [[wiki_hushe]].</p>
-<p>Travel sites often call it the “Machlu valley” or “Machulo valley”: the name of the side valley and its stream as well as of the village. From Machulu you can see Masherbrum and the granite Haldi Cones, and the village is the starting point of the Machulo La trek to a view of K2 [[apricot_day]] [[wiki_mla]]. <a href="/faq/">Common questions about Machulu</a>.</p>
+<p>Travel sites often call it the “Machlu valley”, “Machulo valley” or “Machulu Valley”: the name of the side valley and its stream as well as of the village. From Machulu you can see Masherbrum and the granite Haldi Cones [[apricot_day]] [[wiki_mla]]. <a href="/machulu-valley/">Machulu Valley through the seasons</a> covers the views, the apricot blossom and the autumn colour. The village is also the starting point of <a href="/machulo-la-trek/">the Machulo La trek</a> to a view of K2 [[wiki_mla]]. <a href="/faq/">Common questions about Machulu</a>.</p>
 <p>In older records the village is the gateway to the Hushe valley: the place where a British officer’s party was ferried across the river on skin rafts in 1894, where the 1938 Masherbrum expedition found its strongest porters, and where trekkers spent their first night in the 1980s [[adair]] [[hj1938]] [[swift1982]]. <a href="/history/">Read the history</a>.</p>
 </section>
 
@@ -209,7 +214,9 @@ page("/", "Machulu, Ghanche: a village in Gilgit-Baltistan | machulu.com",
   <a href="/khanqah-e-mualla/"><img src="/photos/mosque-beneath-peaks-700.webp" srcset="/photos/mosque-beneath-peaks-700.webp 700w, /photos/mosque-beneath-peaks-1200.webp 1200w" sizes="(max-width: 520px) 100vw, 380px" alt="" width="700" height="467" loading="lazy" decoding="async" /><b>Khanqah-e-Mualla</b><span>The 19th-century khanqah at the heart of the village.</span></a>
   <a href="/mountaineering/"><img src="/photos/village-below-peaks-700.webp" srcset="/photos/village-below-peaks-700.webp 700w, /photos/village-below-peaks-1200.webp 1200w" sizes="(max-width: 520px) 100vw, 380px" alt="" width="700" height="467" loading="lazy" decoding="async" /><b>Climbers</b><span>Machulu’s K2 summiters, rescuers and its climbing school.</span></a>
   <a href="/today/"><img src="/photos/working-the-terraces-700.webp" srcset="/photos/working-the-terraces-700.webp 700w, /photos/working-the-terraces-1200.webp 1200w" sizes="(max-width: 520px) 100vw, 380px" alt="" width="700" height="467" loading="lazy" decoding="async" /><b>Life today</b><span>Water, power, schools, health and the hazards the village lives with.</span></a>
-  <a href="/visit/"><img src="/photos/valley-view-700.webp" srcset="/photos/valley-view-700.webp 700w, /photos/valley-view-1200.webp 1200w" sizes="(max-width: 520px) 100vw, 380px" alt="" width="700" height="467" loading="lazy" decoding="async" /><b>Visiting</b><span>Getting there, and the Machulo La trek to a view of K2.</span></a>
+  <a href="/visit/"><img src="/photos/valley-view-700.webp" srcset="/photos/valley-view-700.webp 700w, /photos/valley-view-1200.webp 1200w" sizes="(max-width: 520px) 100vw, 380px" alt="" width="700" height="467" loading="lazy" decoding="async" /><b>Visiting</b><span>Getting there, where to stay and what to expect.</span></a>
+  <a href="/machulo-la-trek/"><img src="/photos/mountain-and-river-700.webp" srcset="/photos/mountain-and-river-700.webp 700w, /photos/mountain-and-river-1200.webp 1200w" sizes="(max-width: 520px) 100vw, 380px" alt="" width="700" height="467" loading="lazy" decoding="async" /><b>The Machulo La trek</b><span>Two to four days to a view of K2: route, distance, cost and permits.</span></a>
+  <a href="/machulu-valley/"><img src="/photos/village-among-poplars-700.webp" srcset="/photos/village-among-poplars-700.webp 700w, /photos/village-among-poplars-1200.webp 1200w" sizes="(max-width: 520px) 100vw, 380px" alt="" width="700" height="467" loading="lazy" decoding="async" /><b>Machulu Valley</b><span>Masherbrum, the Haldi Cones, apricot blossom and autumn colour.</span></a>
   <a href="/photos/"><img src="/photos/covered-lane-700.webp" srcset="/photos/covered-lane-700.webp 700w, /photos/covered-lane-1200.webp 1200w" sizes="(max-width: 520px) 100vw, 380px" alt="" width="700" height="467" loading="lazy" decoding="async" /><b>Photos</b><span>Machulu in July 2017, photographed by Husam Machlovi.</span></a>
 </div>
 <div class="cards cards-3">
@@ -217,6 +224,11 @@ page("/", "Machulu, Ghanche: a village in Gilgit-Baltistan | machulu.com",
   <a href="/sources/"><b>Sources</b><span>The sources behind this site, and how reliable each one is.</span></a>
   <a href="https://machlovi.com/" target="_blank" rel="noopener"><b>The Machlovi name</b><span>The family name that means “from Machulu”, on machlovi.com.</span></a>
 </div>
+</section>
+
+<section class="ur" lang="ur" dir="rtl">
+<h2>مچلو، اردو میں</h2>
+<p>مچلو ضلع گانچھے، گلگت بلتستان (پاکستان) کا ایک بلتی گاؤں ہے جو وادیِ ہوشے کے زیریں حصے میں، خپلو سے سڑک کے راستے تقریباً 15 کلومیٹر کے فاصلے پر واقع ہے۔ گاؤں سطحِ سمندر سے تقریباً 2,600 میٹر بلند ہے اور خوبانی کے باغات، خانقاہ معلی اور اپنے کوہ پیماؤں کے لیے جانا جاتا ہے۔ یہیں سے مچلو لا کا ٹریک شروع ہوتا ہے، جہاں سے کے ٹو نظر آتا ہے۔ انگریزی میں اس کا نام Machulu، Machulo اور Machlu لکھا جاتا ہے [[apricot_day]] [[gaz1890]] [[doam]] [[wiki_mla]] [[dawnnews_urdu]]۔</p>
 </section>
 
 <section>
@@ -403,19 +415,19 @@ page("/mountaineering/", "Machulu’s climbers: K2, rescues and a climbing schoo
  hero=("valley-view", "Looking down the long mountain valley from Machulu"), kind="Article")
 
 # ---- visit
-page("/visit/", "Visiting Machulu and the Machulo La K2 viewpoint trek | machulu.com",
- "How to reach Machulu from Skardu and Khaplu, and the Machulo La trek to a view of K2, Broad Peak, the Gasherbrums and Masherbrum, with altitudes as given by different sources.",
+page("/visit/", "Visiting Machulu: getting there, where to stay, when to go | machulu.com",
+ "How to reach Machulu (Machlu, Machulo) from Skardu and Khaplu, where to stay, what it costs, when to go, and what to know before you arrive, with a source on every fact.",
  "Visiting Machulu",
- "Machulu is reached by road from Khaplu, and it is the starting point of the Machulo La trek, sold as the easiest way to see K2.",
+ "Machulu is reached by road from Khaplu. It is the starting point of the Machulo La trek, sold as the easiest way to see K2.",
  """
 <section class="plan" aria-labelledby="plan-h">
 <h2 id="plan-h">Plan your trip</h2>
 <div class="glance">
-  <div><h3>When to go</h3><p>Apricot blossom in early April; the Machulo La trek June to September. Summer storms can bring flash floods and block the road [[kordan]] [[apricot_la]] [[trekkk]] [[icimod]]. <a href="#when">More</a></p></div>
+  <div><h3>When to go</h3><p>Apricot blossom in early April; the Machulo La trek June to September; autumn colour from about mid-October. Summer storms can bring flash floods and block the road [[kordan]] [[apricot_la]] [[trekkk]] [[skardupk]] [[icimod]]. <a href="#when">More</a></p></div>
   <div><h3>Getting there</h3><p>Fly Islamabad to Skardu (flights depend on weather), then about four hours by road via Khaplu [[apricot_la]] [[machulocompk]]. <a href="#getting-there">Route</a></p></div>
   <div><h3>Where to stay</h3><p>The Felix Foundation guest house in the village, or a hotel in Khaplu, 15&nbsp;km away [[ffb2017]] [[machulocompk]] [[apricot_day]].</p></div>
-  <div><h3>What it costs</h3><p>Operators charge USD&nbsp;1,100–1,600 for a Machulo La package, and USD&nbsp;130–150 for a guided day in the village from Khaplu [[skardutrekkers]] [[apricot_la]] [[apricot_day]].</p></div>
-  <div><h3>Permits and guides</h3><p>Disputed. Some sources say no permit is needed; others list a park fee and a licensed guide. <a href="#permits">What each source says</a></p></div>
+  <div><h3>What it costs</h3><p>Operators charge USD&nbsp;500–1,600 a person for a Machulo La package, depending on group size, and USD&nbsp;130–150 for a guided day in the village from Khaplu [[skardutrekkers]] [[apricot_la]] [[apricot_day]]. <a href="/machulo-la-trek/#cost">Trek prices compared</a></p></div>
+  <div><h3>Permits and guides</h3><p>Disputed. Some sources say no permit is needed; others list a park fee and a licensed guide. <a href="/machulo-la-trek/#permits">What each source says</a></p></div>
   <div><h3>Money and signal</h3><p>No reliable source covers mobile coverage or card payments. One 2025 travel guide advises carrying cash and says mobile internet is limited [[realpk]].</p></div>
   <div><h3>Health</h3><p>A government Basic Health Unit is in the village; in 2023–24 a doctor attended two or three days a week [[osm_bhu]] [[lurralde]].</p></div>
   <div><h3>Respect</h3><p>Machulu is a Noorbakhshi Muslim village. A travel site says non-Muslims are not admitted inside the khanqah; ask before entering [[ffb2017]] [[visitin]].</p></div>
@@ -433,45 +445,14 @@ page("/visit/", "Visiting Machulu and the Machulo La K2 viewpoint trek | machulu
 <p>For trekkers heading up the Hushe valley, Machulu was for decades the first night’s stop. Guidebooks from 1982 to 1990 call it “the usual first stop” and describe a government rest house there as “your first night halt”, 27&nbsp;km below Hushe [[swift1982]] [[fodors1990]]. The 1987 Lonely Planet listed treks starting from the village, to the Ghandugurup valley and to Chumik Peak [[lp1987]]. Today the road continues past it. In 2025 the writer F.&nbsp;S. Aijazuddin put it this way: “The village of Machlu has more scenic vistas per square inch than the Vatican has churches” [[aijaz2025]].</p>
 </section>
 
-<section>
+<section id="trek">
 <h2>The Machulo La trek</h2>
-<p>Above the village, the Machulo La pass and ridge give a view of K2, Broad Peak, the Gasherbrums, K6 and K7; Masherbrum comes into view by walking along the ridge to the southeast. Wikipedia also lists Nanga Parbat, which this site doubts [[wiki_mla]]. The route climbs through the village’s summer pastures [[apricot_la]] [[machulocompk]]. Machulo Treks &amp; Tours, a local operator, says its founders Shamshair Ali and Akhon Ibrahim explored the viewpoint in 1994 and first led visitors there in 1995 [[machulocompk]].</p>
-<div class="tw"><table class="stack">
-<thead><tr><th>Height given</th><th>Source</th></tr></thead>
-<tbody>
-<tr><td>4,300 m (a mapped pass point)</td><td>[[osm_pass]]</td></tr>
-<tr><td>4,100 m and 5,200 m</td><td>[[trekkk]]</td></tr>
-<tr><td>4,500 m (from a page that also routes the trek into Ladakh’s Nubra Valley, so unreliable)</td><td>[[pktraveler]]</td></tr>
-<tr><td>4,700–4,800 m</td><td>[[machulocompk]]</td></tr>
-<tr><td>About 5,000 m</td><td>[[wiki_mla]]</td></tr>
-<tr><td>5,071 m</td><td>[[jasmine]]</td></tr>
-<tr><td>4,900 m and 5,200 m</td><td>[[apricot_la]]</td></tr>
-</tbody></table></div>
-<p class="muted">No surveyed height has been published. OpenStreetMap and Wikipedia place the pass about 2.3&nbsp;km apart, and terrain data give about 4,300&nbsp;m at both points [[osm_pass]] [[wiki_mla]] [[srtm]]; the higher figures probably refer to the ridge-top viewpoint. GeoNames lists the pass as “Muchilu La” [[geonames]].</p>
-</section>
-
-<section id="how-long">
-<h2>How long is the Machulo La trek?</h2>
-<p>From Machulu to the viewpoint and back takes two to four days on foot, depending on the operator. Package tours from Islamabad run 9 to 12 days because they include the flight or drive to Skardu, the road to Machulu and spare days for weather [[apricot_la]] [[machulocompk]]. One operator’s itinerary:</p>
-<div class="tw"><table class="stack">
-<thead><tr><th>Day</th><th>Stage</th><th>Height given</th></tr></thead>
-<tbody>
-<tr><td>1</td><td>Machulu village to Camp&nbsp;I, Khadi Broq, about three hours</td><td>2,600&nbsp;m to 3,800&nbsp;m</td></tr>
-<tr><td>2</td><td>Camp&nbsp;II, Qouli Brangsa</td><td>4,150&nbsp;m</td></tr>
-<tr><td>3</td><td>Machulo La viewpoint</td><td>4,900–5,200&nbsp;m</td></tr>
-<tr><td>4</td><td>Back down to Machulu, about six hours</td><td>2,600&nbsp;m</td></tr>
-</tbody></table></div>
-<p>The local operator Machulo Treks &amp; Tours does it in two days: up to one camp at Qoli Brangsa (about 4,300&nbsp;m), then the viewpoint (4,700–4,800&nbsp;m) and back, after a night in the Felix Foundation guest house in the village [[machulocompk]]. Apricot Tours rates the trek “moderate to difficult”, needing fitness and acclimatisation, and notes that its second camp lies close to where Machulu’s people keep their cattle in summer [[apricot_la]].</p>
+<p>Above the village, the Machulo La pass and ridge give a view of K2, Broad Peak, the Gasherbrums, K6 and K7 [[wiki_mla]]. The walk takes two to four days up and back from Machulu, through the village’s summer pastures, with one or two camps on the way [[apricot_la]] [[machulocompk]]. <a href="/machulo-la-trek/">The Machulo La trek guide</a> gives the route day by day, the distance, the heights each source quotes, what operators charge and what is known about permits.</p>
 </section>
 
 <section id="when">
 <h2>When to go</h2>
-<p>Operators run the trek in summer, June to September, with scheduled departures from late June [[apricot_la]] [[trekkk]]. Village day tours are priced separately for winter, spring, summer and autumn [[apricot_day]]. The apricot blossom comes in early April: a 2026 photography tour scheduled “sunrise among apricot blossoms” in Machulu on 3 April [[kordan]]. Autumn turns the orchards gold and red [[machulocompk]].</p>
-</section>
-
-<section id="permits">
-<h2>Permits and guides</h2>
-<p>Sources disagree on permits. A Skardu operator describes Machulo La as an “open area” with no restricted-zone permit, and Dawn reported in 2026 that foreign tourists in open-zone areas do not need permits [[trekkk]] [[dawn2026]]. But Wikipedia places the pass inside Central Karakoram National Park, and the local operator Machulo Treks &amp; Tours lists a park permit in its package [[wiki_mla]] [[machulocompk]]. No official park map confirming this has been found. A park visitor guide of uncertain authorship says the “Hushe approach to Masherbrum” is in the core zone; that the permit itself is free, with a fee of about PKR&nbsp;2,000 per foreign trekker and half that for Pakistanis, paid at the Hushe checkpoint; and that solo trekking is not allowed there [[cknp2026]]. Dawn reported in February 2026 that trekking visas are issued only after permits are obtained through Pakistani tour operators [[dawn_visa2026]]. Apricot Tours lists a licensed guide as a “government requirement” and says paperwork in Skardu can take up to two days [[apricot_la]]. Rules change: confirm with a licensed operator or the Gilgit-Baltistan tourism department before you go.</p>
+<p>Operators run the trek in summer, June to September, with scheduled departures from late June [[apricot_la]] [[trekkk]]. Village day tours are priced separately for winter, spring, summer and autumn [[apricot_day]]. The apricot blossom comes in early April: a 2026 photography tour scheduled “sunrise among apricot blossoms” in Machulu on 3 April [[kordan]]. Autumn turns the orchards gold and red, from about mid-October by one regional guide [[machulocompk]] [[skardupk]]. <a href="/machulu-valley/#seasons">Machulu Valley season by season</a>.</p>
 </section>
 
 <section>
@@ -479,14 +460,200 @@ page("/visit/", "Visiting Machulu and the Machulo La K2 viewpoint trek | machulu
 <p>The road can be blocked by landslides above Machulu [[mock2002]]. The Machulo Nallah stream is prone to debris flows and flash floods in summer, recorded in 2002, 2008, 2011, 2012 and 2022 [[icimod]] [[undp]]. Check local conditions before travelling in the monsoon months.</p>
 </section>
 """,
- hero=("harvest-path-peaks", "A path between harvested fields beneath the Karakoram peaks in Machulu"), kind="Article",
- schema=[{"@type": "TouristAttraction", "@id": SITE + "/visit/#machulo-la", "name": "Machulo La",
-   "alternateName": ["Machulu La", "Machulo La K2 viewpoint", "K2 viewpoint (Machulo La)"],
+ hero=("harvest-path-peaks", "A path between harvested fields beneath the Karakoram peaks in Machulu"), kind="Article")
+
+# ---- machulo la trek
+page("/machulo-la-trek/", "Machulo La K2 viewpoint trek: route, distance, cost | machulu.com",
+ "An independent, sourced guide to the Machulo La (Machulu La) K2 viewpoint trek above Machulu village in Ghanche: day-by-day itinerary, distance, altitude, difficulty, operators’ prices, permits, season and map.",
+ "The Machulo La trek",
+ "A two- to four-day walk from Machulu village to a ridge that looks at K2. machulu.com does not sell treks: this guide sets out what operators, maps and terrain data say, and where they disagree.",
+ """
+<dl class="facts">
+  <div><dt>Start and finish</dt><dd>Machulu village, about 2,600&nbsp;m, 15&nbsp;km by road from Khaplu [[apricot_la]] [[apricot_day]]</dd></div>
+  <div><dt>Time on foot</dt><dd>Two to four days up and back [[machulocompk]] [[indy]] [[apricot_la]]</dd></div>
+  <div><dt>Distance</dt><dd>About 11&nbsp;km each way by one operator’s stages; a recorded GPS track is listed at 21&nbsp;km [[jasmine]] [[wikiloc]]</dd></div>
+  <div><dt>Highest point</dt><dd>About 4,300&nbsp;m at the mapped pass; operators quote 4,700 to 5,200&nbsp;m for the viewpoint [[osm_pass]] [[srtm]] [[machulocompk]] [[apricot_la]]</dd></div>
+  <div><dt>Difficulty</dt><dd>Rated from “easy, moderate” to “moderate to difficult”, depending on the seller [[indy]] [[trekkk]] [[apricot_la]]</dd></div>
+  <div><dt>Season</dt><dd>June to September [[apricot_la]] [[trekkk]]</dd></div>
+  <div><dt>Cost</dt><dd>USD&nbsp;500 to 1,600 a person as a package, by group size and length [[skardutrekkers]] [[apricot_la]]</dd></div>
+  <div><dt>Permit</dt><dd>Disputed: <a href="#permits">what each source says</a></dd></div>
+</dl>
+
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol>
+<li><a href="#view">What you see from the top</a></li>
+<li><a href="#how-long">How long is the trek?</a></li>
+<li><a href="#day-by-day">Day by day</a></li>
+<li><a href="#distance">How far is it?</a></li>
+<li><a href="#height">How high is Machulo La?</a></li>
+<li><a href="#difficulty">How hard is it?</a></li>
+<li><a href="#cost">What does it cost?</a></li>
+<li><a href="#permits">Do you need a permit?</a></li>
+<li><a href="#when">When to go</a></li>
+<li><a href="#map">Where is Machulo La?</a></li>
+<li><a href="#operators">Who runs the trek</a></li>
+</ol></nav>
+
+<section id="view">
+<h2>What you see from the top</h2>
+<p>From the Machulo La pass and the ridge above it, trekkers see K2, Broad Peak, the four Gasherbrums, K6 and K7; Masherbrum comes into view by walking along the ridge to the southeast [[wiki_mla]]. Wikipedia and several operators add Nanga Parbat to the list, which this site doubts [[wiki_mla]] [[indy]] [[jasmine]]. One operator adds the Haldi Cones and the Nangma valley [[skardutrekkers]].</p>
+<p>K2 cannot be seen from Machulu village itself. The village looks at Masherbrum and the Haldi Cones [[apricot_day]]; <a href="/machulu-valley/">Machulu Valley</a> covers those views.</p>
+<p>The local operator Machulo Treks &amp; Tours says its founders, Shamshair Ali and Akhon Ibrahim, explored the viewpoint in 1994 and came back in 1995 with Spanish travellers led by Txema Camara [[machulocompk]]. Two years later both men were among the founders of <a href="/mountaineering/">Machulu’s climbing school</a> [[ffb2017]].</p>
+</section>
+
+<section id="how-long">
+<h2>How long is the Machulo La trek?</h2>
+<p>Two to four days on foot from Machulu, depending on how many camps the operator makes. Packages run 9 to 12 days from Islamabad because they add the flight or two-day drive to Skardu, the road to Machulu and spare days for weather [[apricot_la]] [[machulocompk]] [[indy]].</p>
+<div class="tw"><table class="stack narrow">
+<thead><tr><th>Version</th><th>How it is walked</th><th>Sold by</th></tr></thead>
+<tbody>
+<tr><td>Two days</td><td>One camp at Qoli Brangsa, about 4,300&nbsp;m; the viewpoint and the whole descent on the second day</td><td>Machulo Treks &amp; Tours [[machulocompk]]</td></tr>
+<tr><td>Three days</td><td>Two nights out from the village guest house, described as “three days of walking” for the view of K2</td><td>A host on Indy Guide [[indy]]</td></tr>
+<tr><td>Four days</td><td>Camps at Khadi Broq and Qouli Brangsa, a day to the viewpoint and back, and a day down</td><td>Apricot Tours, Skardu Trekkers and Jasmine Tours [[apricot_la]] [[skardutrekkers]] [[jasmine]]</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="day-by-day">
+<h2>Day by day</h2>
+<p>The four-day version, with the times, distances and heights that operators give for each stage:</p>
+<div class="tw"><table class="stack days">
+<thead><tr><th>Day</th><th>Stage</th><th>Walking</th><th>Height given</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Machulu village to Camp&nbsp;I, Khadi Broq, along the village’s main stream</td><td>Three hours by one operator [[apricot_la]]; four to five hours and 4&nbsp;km by another [[jasmine]]</td><td>3,700–3,800&nbsp;m</td></tr>
+<tr><td>2</td><td>Khadi Broq to Camp&nbsp;II, Qouli Brangsa, also called Chogho Spang, close to the summer pastures where villagers keep their cattle and make butter and cheese [[skardutrekkers]]</td><td>3.8&nbsp;km [[jasmine]]</td><td>4,150&nbsp;m [[apricot_la]], 4,300&nbsp;m [[machulocompk]] or 4,780&nbsp;m [[jasmine]]</td></tr>
+<tr><td>3</td><td>Camp&nbsp;II to the Machulo La viewpoint and back to camp</td><td>Seven to eight hours; 3.6&nbsp;km each way [[jasmine]]</td><td>4,700–5,200&nbsp;m</td></tr>
+<tr><td>4</td><td>Down to Machulu</td><td>Six to seven hours [[apricot_la]] [[jasmine]]</td><td>2,600&nbsp;m</td></tr>
+</tbody></table></div>
+<p>The two-day version walks from the Felix Foundation guest house in the village straight to Qoli Brangsa, then goes to the viewpoint and all the way down the next day, which makes the second day a long one [[machulocompk]].</p>
+</section>
+
+<section id="distance">
+<h2>How far is it?</h2>
+<p>No surveyed distance has been published. One operator’s stage distances add up to 11.4&nbsp;km from the village to the pass: 4&nbsp;km to the first camp, 3.8&nbsp;km to the second and 3.6&nbsp;km to the top [[jasmine]]. A GPS track recorded on Wikiloc is listed at 13.06 miles (21&nbsp;km), which would fit the walk there and back, and it puts the pass at 14,322&nbsp;ft (4,366&nbsp;m) [[wikiloc]]. In a straight line the mapped pass is about 6&nbsp;km west-north-west of the village and 1,700&nbsp;m above it [[osm_pass]] [[osm_village]] [[srtm]].</p>
+<p class="muted">A figure of about 75&nbsp;km over seven or eight days also circulates online. It comes from a page that starts the trek in Skardu and then sends it over the pass into Ladakh’s Nubra Valley, which is not possible from here [[pktraveler]].</p>
+</section>
+
+<section id="height">
+<h2>How high is Machulo La?</h2>
+<div class="tw"><table class="stack">
+<thead><tr><th>Height given</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>4,300 m (a mapped pass point)</td><td>[[osm_pass]]</td></tr>
+<tr><td>4,366 m (14,322 ft, on a recorded GPS track)</td><td>[[wikiloc]]</td></tr>
+<tr><td>4,100 m and 5,200 m, on the same page</td><td>[[trekkk]]</td></tr>
+<tr><td>4,500 m (from the page that routes the trek into Nubra, so unreliable)</td><td>[[pktraveler]]</td></tr>
+<tr><td>4,700–4,800 m</td><td>[[machulocompk]]</td></tr>
+<tr><td>About 5,000 m</td><td>[[wiki_mla]]; also [[indy]]</td></tr>
+<tr><td>5,071 m</td><td>[[jasmine]]</td></tr>
+<tr><td>4,900 m and 5,200 m</td><td>[[apricot_la]]; also [[skardutrekkers]]</td></tr>
+</tbody></table></div>
+<p class="muted">No surveyed height has been published. OpenStreetMap and Wikipedia place the pass about 2.3&nbsp;km apart, and terrain data give about 4,300&nbsp;m at both points [[osm_pass]] [[wiki_mla]] [[srtm]]; the higher figures probably refer to the ridge-top viewpoint above the pass. GeoNames lists the pass as “Muchilu La” [[geonames]].</p>
+</section>
+
+<section id="difficulty">
+<h2>How hard is it?</h2>
+<p>Sellers rate it differently: “Easy | Moderate” on one listing [[indy]]; moderate, for people comfortable walking five to seven hours a day on uneven ground for several days, on another [[trekkk]]; and “moderate to difficult”, needing fitness and acclimatisation, on a third [[apricot_la]]. It is sold as a trek with no glacier travel [[trekkk]].</p>
+<p>The altitude is the hard part. Machulu stands at about 2,600&nbsp;m. The four-day itineraries sleep at 3,700 to 3,800&nbsp;m on the first night, more than 1,000&nbsp;m higher, and the two-day version sleeps at about 4,300&nbsp;m on its only night out [[jasmine]] [[apricot_la]] [[machulocompk]]. For comparison, the US Centers for Disease Control advises that above 3,000&nbsp;m sleeping altitude should rise by no more than 500&nbsp;m a day [[cdc_altitude]]. Nights in Skardu, at about 2,230&nbsp;m, and in Machulu before the walk help [[machulocompk]]. This is general guidance, not medical advice: if you have not been to altitude before, ask a doctor first.</p>
+</section>
+
+<section id="cost">
+<h2>What does it cost?</h2>
+<p>Prices per person, as listed by each operator in December 2026. All are packages that start in Islamabad or Skardu.</p>
+<div class="tw"><table class="stack narrow">
+<thead><tr><th>Operator</th><th>Length</th><th>Price per person</th></tr></thead>
+<tbody>
+<tr><td>Skardu Trekkers</td><td>10 days</td><td>USD&nbsp;1,100 alone, 700 each for two, 600 each for four, 500 each for more than four; USD&nbsp;1,200 on a group departure [[skardutrekkers]]</td></tr>
+<tr><td>A host on Indy Guide</td><td>10 days, by road from Islamabad</td><td>EUR&nbsp;1,350 alone, 1,250 each for two, 1,050 each for five or more [[indy]]</td></tr>
+<tr><td>Apricot Tours</td><td>12 days, all inclusive</td><td>USD&nbsp;1,600 [[apricot_la]]</td></tr>
+<tr><td>Jasmine Tours</td><td>9 days</td><td>On request, by group size [[jasmine]]</td></tr>
+</tbody></table></div>
+<p>Check what is left out. Listings exclude international flights, the visa, insurance, tips and personal gear, and one also leaves out the Islamabad to Skardu flight and sleeping bags [[trekkk]] [[indy]]. A guided day in the village without the trek costs USD&nbsp;130 to 150 from Khaplu [[apricot_day]].</p>
+</section>
+
+<section id="permits">
+<h2>Do you need a permit?</h2>
+<p>Sources disagree on permits. A Skardu operator describes Machulo La as an “open area” with no restricted-zone permit, and Dawn reported in 2026 that foreign tourists in open-zone areas do not need permits [[trekkk]] [[dawn2026]]. But Wikipedia places the pass inside Central Karakoram National Park, and the local operator Machulo Treks &amp; Tours lists a park permit in its package [[wiki_mla]] [[machulocompk]]. No official park map confirming this has been found. A park visitor guide of uncertain authorship says the “Hushe approach to Masherbrum” is in the core zone; that the permit itself is free, with a fee of about PKR&nbsp;2,000 per foreign trekker and half that for Pakistanis, paid at the Hushe checkpoint; and that solo trekking is not allowed there [[cknp2026]]. Dawn reported in February 2026 that trekking visas are issued only after permits are obtained through Pakistani tour operators [[dawn_visa2026]]. Apricot Tours lists a licensed guide as a “government requirement” and says paperwork in Skardu can take up to two days [[apricot_la]]. Rules change: confirm with a licensed operator or the Gilgit-Baltistan tourism department before you go.</p>
+</section>
+
+<section id="when">
+<h2>When to go</h2>
+<p>Operators run the trek in summer, June to September, with scheduled departures from late June; outside those months the high route is usually closed by snow [[apricot_la]] [[trekkk]]. Summer is also flood season on the Machulo Nallah, the stream the route follows out of the village: debris flows and flash floods were recorded in 2002, 2008, 2011, 2012 and 2022 [[icimod]] [[undp]]. Flights between Islamabad and Skardu are often cancelled in bad weather, which is why packages carry spare days [[apricot_la]]. <a href="/visit/">Getting to Machulu and where to stay</a>.</p>
+</section>
+
+<section id="map">
+<h2>Where is Machulo La?</h2>
+<figure class="map">""" + locator_map() + """<figcaption>The trek leaves Machulu to the west; the pass looks north to K2, about 70&nbsp;km away. Schematic: positions from OpenStreetMap, routes drawn straight [[osm_places]] [[osm_village]] [[osm_pass]].</figcaption></figure>
+<p>OpenStreetMap maps the pass at 35.2712°&nbsp;N, 76.3440°&nbsp;E [[osm_pass]]. Wikipedia’s point is about 2.3&nbsp;km from it [[wiki_mla]]. The Wikiloc track can be downloaded and followed on a phone [[wikiloc]], but nothing published says how well the path is marked on the ground, and operators include a guide.</p>
+</section>
+
+<section id="operators">
+<h2>Who runs the trek</h2>
+<p>Machulo Treks &amp; Tours is the operator from the village itself, founded by the two men who first took visitors to the viewpoint [[machulocompk]]. Other companies that publish their own Machulo La itineraries include Apricot Tours, Skardu Trekkers, Jasmine Tours and Trek Karakoram [[apricot_la]] [[skardutrekkers]] [[jasmine]] [[trekkk]]. Trekkers usually spend the night before the walk in the Felix Foundation guest house in Machulu [[machulocompk]] [[indy]].</p>
+<p class="muted">machulu.com is a heritage site kept by a family from the village. It does not sell treks, and the prices and claims above are the operators’ own. Walked it recently? <a href="/about/">Tell us what you found</a>: a measured distance, a GPS height at the viewpoint or a dated photograph would settle several of the open questions on this page.</p>
+</section>
+""",
+ hero=("mountain-and-river", "A rocky mountain spur above the river plain, Machulu"), kind="Article",
+ schema=[{"@type": "TouristAttraction", "@id": SITE + "/machulo-la-trek/#machulo-la", "name": "Machulo La",
+   "alternateName": ["Machulu La", "Machulo La K2 viewpoint", "K2 viewpoint (Machulo La)", "Machulo La trek"],
    "description": "Pass and ridge above Machulu village, reached on a 2–4 day trek, with a view of K2, Broad Peak, the Gasherbrums, K6 and K7, and of Masherbrum from further along the ridge.",
    "geo": {"@type": "GeoCoordinates", "latitude": 35.2712, "longitude": 76.3440},
    "containedInPlace": {"@id": SITE + "/#machulu"},
    "sameAs": ["https://en.wikipedia.org/wiki/Machulo_La", "https://www.openstreetmap.org/node/9772909018"],
-   "touristType": "Trekkers", "url": SITE + "/visit/"}])
+   "touristType": "Trekkers", "url": SITE + "/machulo-la-trek/"}])
+
+# ---- machulu valley
+page("/machulu-valley/", "Machulu Valley (Machlu, Machulo): views, seasons, autumn | machulu.com",
+ "What travellers mean by Machulu Valley, also written Machlu or Machulo valley: the side valley and village in Ghanche, Gilgit-Baltistan, its views of Masherbrum and the Haldi Cones, apricot blossom in April and autumn colour from mid-October.",
+ "Machulu Valley",
+ "“Machulu Valley”, “Machlu valley” and “Machulo valley” all mean the same place: the village of Machulu and the side valley behind it. This page covers what there is to see, and when.",
+ """
+<section id="name">
+<h2>Is Machulu a village or a valley?</h2>
+<p>Both. Machulu is a village, and it lies in its own side valley, cut by the Machulo Nallah stream where it meets the Hushe River across the Shyok from Khaplu [[icimod]] [[gaz1890]]. The side valley covers about 32.5&nbsp;km² and is part of the larger Hushe valley [[lurralde]]. Tour operators, photographers and travel sites use “Machulo Valley”, “Machulu Valley” or “Machlu” for the whole of it [[apricot_day]] [[realpk]] [[kordan]]. In Urdu it is <span lang="ur" dir="rtl">مچلو</span> [[dawnnews_urdu]]. <a href="/faq/#spelling">More on the spellings</a>.</p>
+</section>
+
+<section id="views">
+<h2>What you see</h2>
+<p>From the village you can see Masherbrum, 7,821&nbsp;m, at the head of the Hushe valley, and the Haldi Cones [[apricot_day]] [[realpk]] [[dawn2015]]. The Cones are a group of granite towers above Haldi village, across the river; most of them have never been climbed [[wiki_cones]]. K2 is not visible from the village: for that you walk two to four days to the ridge above it, on <a href="/machulo-la-trek/">the Machulo La trek</a> [[wiki_mla]].</p>
+<p>The village itself is the other view. Flat-roofed stone houses stand among poplars and fruit trees, terraced fields surround them, and the carved timber of <a href="/khanqah-e-mualla/">Khanqah-e-Mualla</a> rises at the centre [[photos]] [[doam]]. A Dawn photographer wrote in 2015 that the village “is settled under the shadow of walnut and poplar trees” [[dawn2015]].</p>
+<div class="gallery">
+  <figure class="wide"><a href="/photos/">""" + pic("village-among-poplars", "Flat-roofed houses among poplar and fruit trees, Machulu") + """</a><figcaption>Houses among the poplars, July 2017</figcaption></figure>
+  <figure><a href="/photos/">""" + pic("green-valley-slopes", "Green poplars and fields on slopes beneath bare mountains, Machulu") + """</a><figcaption>Green slopes beneath bare mountains</figcaption></figure>
+  <figure><a href="/photos/">""" + pic("river-valley", "A wide braided river valley between bare mountains, seen from Machulu") + """</a><figcaption>The river valley below</figcaption></figure>
+</div>
+<p class="muted">Photos by <a href="https://husammachlovi.com/">Husam Machlovi</a>, July 2017, free to reuse with credit [[photos]]. <a href="/photos/">All photos</a>.</p>
+</section>
+
+<section id="seasons">
+<h2>Season by season</h2>
+<div class="tw"><table class="stack narrow">
+<thead><tr><th>Season</th><th>What sources say</th></tr></thead>
+<tbody>
+<tr><td>Spring</td><td>The orchards flower pink and white [[machulocompk]]. A 2026 photography tour scheduled a sunrise shoot of the apricot blossom in Machulu, with the Haldi Cones behind, for 3 April [[kordan]].</td></tr>
+<tr><td>Summer</td><td>Trekking season on Machulo La, June to September [[apricot_la]] [[trekkk]]. By July the fields are being harvested and the poplars are in full leaf, as this site’s photographs show [[photos]]. It is also the season of flash floods on the Machulo Nallah [[icimod]].</td></tr>
+<tr><td>Autumn</td><td>The orchards turn gold and red [[machulocompk]]. Operators date the season from mid-September to early or mid-November, as apricot, poplar, walnut and apple trees change colour [[machulo_autumn]] [[apricot_day]]. One regional travel guide says autumn in the Khaplu valley begins in mid-October, and another gives October for Machulu [[skardupk]] [[realpk]].</td></tr>
+<tr><td>Winter</td><td>Day tours are still sold from mid-November to February [[apricot_day]]. Around Khaplu the temperature can fall to −20&nbsp;°C [[dawn2015]].</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="autumn">
+<h2>Autumn in Machulu</h2>
+<p>The colour comes from the same trees that make the village green in summer: apricot orchards on the terraces, and poplar and walnut around the houses [[lurralde]] [[dawn2015]] [[machulo_autumn]]. Dawn’s 2015 photo essay on Ghanche sets autumn scenes from Khaplu beside photographs taken in Machlu [[dawn2015]].</p>
+<p>No dated record of the best week has been published. The sources above only agree on a window: colour somewhere between mid-September and mid-November, with October named most often [[machulo_autumn]] [[apricot_day]] [[skardupk]] [[realpk]]. Operators’ dates are written to sell tours across the whole region, so treat them as a range and ask someone in the village before you travel.</p>
+<p class="muted">The photographs on this site were all taken in July. If you have dated autumn or blossom photographs of Machulu, <a href="/about/">please share them</a>: they would let this page say when the colour peaks.</p>
+</section>
+
+<section id="photography">
+<h2>For photographers</h2>
+<p>The landscape photographer Daniel Kordan brings his spring tour to Machulu at sunrise, for blossom in the foreground and the Haldi Cones behind, and calls the village “my personal favorite place for portraits” [[kordan]]. An operator’s day tour from Khaplu is built around the same things: the Cones, the fields and village life [[apricot_day]].</p>
+<p>Machulu is a Noorbakhshi Muslim village [[ffb2017]]. Ask before photographing people, and ask before entering the khanqah: a travel site says non-Muslims are not admitted inside [[visitin]].</p>
+</section>
+
+<section id="getting-there">
+<h2>Getting there</h2>
+<p>Machulu is about 15&nbsp;km, or half an hour, by road from Khaplu, and about four hours from Skardu [[apricot_day]] [[machulocompk]]. A guided day from Khaplu costs USD&nbsp;130, or 150 in summer [[apricot_day]]. One travel site reports a jeep from Skardu at PKR&nbsp;10,000 to 15,000 for the round trip; that figure is unverified [[realpk]]. <a href="/visit/">Visiting Machulu</a> has the route, places to stay and what to know before you arrive.</p>
+</section>
+""",
+ hero=("river-and-orchards", "Orchards and green fields along a broad river, Machulu"), kind="Article")
 
 # ---- today
 page("/today/", "Life in Machulu today: water, power, schools, health and hazards | machulu.com",
@@ -607,19 +774,19 @@ FAQ = [
  ("spelling", "Are Machlu, Machulo and Machulu the same place?",
   "Yes. The same village is written Machulu, Machulo, Machlu, Machollo and Machalu in English, Machilu in colonial records and مچلو in Urdu. Dawn uses Machlu, and its Urdu service writes مچلو; Pakistan’s archaeology department and OpenStreetMap use Machulo [[dawn2015]] [[dawnnews_urdu]] [[doam]] [[osm_village]] [[gaz1890]]. This site uses Machulu, as Thomson did in 1847. It is not Machil (Machhal) valley in Kupwara, Indian-administered Kashmir, nor the village of Machulo in Kachin State, Myanmar."),
  ("valley", "Is Machulu a valley?",
-  "Machulu is a village, but it lies in its own side valley, cut by the Machulo Nallah stream where it meets the Hushe River. Travel sites call this the “Machlu valley” or “Machulo valley”. It covers about 32.5&nbsp;km² and is part of the larger Hushe valley [[icimod]] [[lurralde]] [[apricot_day]]."),
+  "Machulu is a village, but it lies in its own side valley, cut by the Machulo Nallah stream where it meets the Hushe River. Travel sites call this the “Machlu valley”, “Machulo valley” or “Machulu Valley”. It covers about 32.5&nbsp;km² and is part of the larger Hushe valley [[icimod]] [[lurralde]] [[apricot_day]]. <a href=\"/machulu-valley/\">Machulu Valley</a>."),
  ("getting", "How do I get to Machulu from Skardu?",
   "By road, in about four hours. Drive from Skardu to Khaplu (three to four hours), cross the Shyok River at the Saling bridge into the Hushe valley, and continue about 15&nbsp;km, or half an hour, to Machulu [[machulocompk]] [[apricot_day]] [[ffb2017]]. Skardu has flights from Islamabad. <a href=\"/visit/\">Visiting Machulu</a>."),
  ("altitude", "What is the altitude of Machulu?",
   "About 2,600&nbsp;m (8,600&nbsp;ft) above sea level. The 1890 Gazetteer of Kashmir and Ladak gives 8,600&nbsp;ft, a tour operator gives 2,600&nbsp;m, and satellite terrain data give 2,637&nbsp;m at the village centre [[gaz1890]] [[apricot_la]] [[srtm]]. Fields and houses climb the slope above that."),
  ("k2", "Can you see K2 from Machulu?",
-  "Not from the village itself. K2 is seen from Machulo La, the pass and ridge above Machulu, two to four days’ walk up and back. From there trekkers see K2, Broad Peak, the Gasherbrums, K6 and K7, and Masherbrum from further along the ridge. From the village you can see Masherbrum and the Haldi Cones [[wiki_mla]] [[apricot_la]] [[apricot_day]]."),
+  "Not from the village itself. K2 is seen from Machulo La, the pass and ridge above Machulu, two to four days’ walk up and back. From there trekkers see K2, Broad Peak, the Gasherbrums, K6 and K7, and Masherbrum from further along the ridge. From the village you can see Masherbrum and the Haldi Cones [[wiki_mla]] [[apricot_la]] [[apricot_day]]. <a href=\"/machulo-la-trek/\">The Machulo La trek</a>."),
  ("trek", "How long and how hard is the Machulo La trek?",
-  "Two to four days on foot from Machulu, or 9 to 12 days as a package from Islamabad. Camps are at Khadi Broq (about 3,800&nbsp;m) and Qouli Brangsa (4,150–4,300&nbsp;m). Terrain data put the mapped pass at about 4,300&nbsp;m; operators quote 4,100 to 5,200&nbsp;m for the pass or viewpoint. Packages cost about USD&nbsp;1,100–1,600. One operator rates it “moderate to difficult” and acclimatisation matters [[apricot_la]] [[machulocompk]] [[srtm]] [[trekkk]] [[skardutrekkers]]. <a href=\"/visit/#how-long\">Day by day</a>."),
+  "Two to four days on foot from Machulu, or 9 to 12 days as a package from Islamabad. Camps are at Khadi Broq (about 3,800&nbsp;m) and Qouli Brangsa (4,150–4,300&nbsp;m). Terrain data put the mapped pass at about 4,300&nbsp;m; operators quote 4,100 to 5,200&nbsp;m for the pass or viewpoint. The walk is about 11&nbsp;km each way by one operator’s stages. Packages cost USD&nbsp;500 to 1,600 a person, depending on group size. One operator rates it “moderate to difficult” and acclimatisation matters [[apricot_la]] [[machulocompk]] [[srtm]] [[trekkk]] [[skardutrekkers]] [[jasmine]]. <a href=\"/machulo-la-trek/#day-by-day\">Day by day</a>."),
  ("when", "When is the best time to visit Machulu?",
-  "For the Machulo La trek, summer: operators run it from June to September, with departures from late June. For the village, the apricot blossom comes in early April and autumn turns the orchards gold and red [[kordan]]. Summer, the monsoon season, also brings a risk of flash floods and debris flows on the Machulo Nallah, and landslides can block the road [[apricot_la]] [[trekkk]] [[machulocompk]] [[icimod]] [[mock2002]]."),
+  "For the Machulo La trek, summer: operators run it from June to September, with departures from late June. For the village, the apricot blossom comes in early April, and autumn turns the orchards gold and red, from about mid-October by one regional guide [[kordan]] [[skardupk]]. Summer, the monsoon season, also brings a risk of flash floods and debris flows on the Machulo Nallah, and landslides can block the road [[apricot_la]] [[trekkk]] [[machulocompk]] [[icimod]] [[mock2002]]."),
  ("permit", "Do you need a permit to trek Machulo La?",
-  "Sources disagree. A Skardu operator calls Machulo La an “open area” with no restricted-zone permit, and Dawn reported in 2026 that foreigners need no permit in open-zone areas. But Wikipedia places the pass inside Central Karakoram National Park, though no official map confirms it. A park visitor guide says the permit is free and the core-zone fee is about PKR&nbsp;2,000 per foreign trekker (half for Pakistanis), and operators include a park permit and a licensed guide in their packages. Confirm with a licensed operator or the Gilgit-Baltistan tourism department [[trekkk]] [[dawn2026]] [[wiki_mla]] [[cknp2026]] [[machulocompk]] [[apricot_la]]."),
+  "Sources disagree. A Skardu operator calls Machulo La an “open area” with no restricted-zone permit, and Dawn reported in 2026 that foreigners need no permit in open-zone areas. But Wikipedia places the pass inside Central Karakoram National Park, though no official map confirms it. A park visitor guide says the permit is free and the core-zone fee is about PKR&nbsp;2,000 per foreign trekker (half for Pakistanis), and operators include a park permit and a licensed guide in their packages. Confirm with a licensed operator or the Gilgit-Baltistan tourism department [[trekkk]] [[dawn2026]] [[wiki_mla]] [[cknp2026]] [[machulocompk]] [[apricot_la]]. <a href=\"/machulo-la-trek/#permits\">What each source says</a>."),
  ("stay", "Where can you stay in Machulu?",
   "The Felix Foundation runs a guest house in the village, the usual base for visitors and Machulo La trekkers. Many visitors stay in Khaplu, 15&nbsp;km away, and come for the day [[ffb2017]] [[machulocompk]] [[apricot_day]]. <a href=\"/visit/\">Plan your trip</a>."),
  ("known", "What is Machulu known for?",
@@ -703,7 +870,7 @@ page("/sources/", "Machulu sources: what the public record says | machulu.com",
  _toc_html + _html, kind="CollectionPage")
 
 # ---------------------------------------------------------------- render
-CSS_VER = "6"
+CSS_VER = "7"
 def render(p):
     used = []  # one note per distinct cluster of sources
     def cite(m):
@@ -752,7 +919,7 @@ def render(p):
             "hasMap": "https://www.openstreetmap.org/node/13300730356",
             "containedInPlace": [{"@type": "AdministrativeArea", "name": "Ghanche District", "sameAs": "https://en.wikipedia.org/wiki/Ghanche_District"},
                 {"@type": "Place", "name": "Hushe Valley", "sameAs": "https://en.wikipedia.org/wiki/Hushe_Valley"}],
-            "containsPlace": [{"@id": SITE + "/khanqah-e-mualla/#khanqah"}, {"@id": SITE + "/visit/#machulo-la"}],
+            "containsPlace": [{"@id": SITE + "/khanqah-e-mualla/#khanqah"}, {"@id": SITE + "/machulo-la-trek/#machulo-la"}],
             "touristType": ["Trekkers", "Heritage travellers"],
             "sameAs": ["https://www.wikidata.org/wiki/Q142536760", "https://www.geonames.org/1169988/", "https://www.openstreetmap.org/node/13300730356", "https://machlovi.com/#machulu"],
             "image": SITE + "/photos/village-among-poplars.jpg"})

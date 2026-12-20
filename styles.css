@@ -246,3 +246,14 @@ main.has-cover .facts { margin-top: 18px; }
 .photo-credit a:hover, .photo-credit a:focus-visible { text-decoration: underline; }
 .cover .photo-credit { right: 14px; bottom: 12px; }
 @media (max-width: 760px) { .cover .photo-credit { top: 10px; bottom: auto; } }
+
+/* Urdu text: right-to-left, set in a Nastaliq face where the device has one */
+section.ur { font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Geeza Pro", "Noto Naskh Arabic", serif; }
+span[lang="ur"] { font-family: "Geeza Pro", "Noto Naskh Arabic", "Segoe UI", "Arial", sans-serif; }
+section.ur h2 { line-height: 1.9; }
+section.ur p { font-size: 1.12rem; line-height: 2.3; max-width: 60ch; }
+section.ur .ref a { font-family: var(--sans); }
+/* Tables whose first column is a short label (a day number, a season, a name) */
+table.days td:first-child { width: 3.2em; }
+table.narrow td:first-child { width: 24%; }
+@media (max-width: 600px) { table.days td:first-child, table.narrow td:first-child { width: auto; } }
